@@ -196,17 +196,17 @@ export default function SetupScreen({ state, dispatch, onRules }) {
       </section>
 
       <details className="game-info">
-        <summary className="game-info__toggle">{t('Пра гульню')}<span>{t(`886 слоў · 18+: ${adultWords} · кірыліца і лацінка`)}</span></summary>
+        <summary className="game-info__toggle">{t('Пра гульню')}<span>{t(`973 словы · 18+: ${adultWords} · кірыліца і лацінка`)}</span></summary>
         <section className="game-info__body" aria-labelledby="game-info-title">
           <h2 className="panel__title" id="game-info-title">{t('Што такое «Аліяс па-беларуску»?')}</h2>
           <p className="game-info__lead">
-            {t('Гэта бясплатная браўзерная гульня, у якой трэба тлумачыць беларускія словы, не называючы іх. У гульні 886 слоў, тры ўзроўні складанасці і рэжымы для 1–5 каманд.')}
+            {t('Гэта бясплатная браўзерная гульня, у якой трэба тлумачыць беларускія словы, не называючы іх. У гульні 973 словы, тры ўзроўні складанасці і рэжымы для 1–5 каманд.')}
           </p>
           <p className="game-info__lead">
             {t(`Ёсць і асобны рэжым 18+ — ${adultWords} беларускай секс-лексікі. Дарослыя словы не змешваюцца з астатнімі: у рэжыме «Усе» іх няма.`)}
           </p>
           <ul className="game-info__facts" aria-label={t('Магчымасці гульні')}>
-            <li>{t('886 беларускіх слоў')}</li>
+            <li>{t('973 беларускія словы')}</li>
             <li>{t('Ад 1 да 5 каманд')}</li>
             <li>{t('Тры ўзроўні складанасці')}</li>
             <li>{t(`Рэжым 18+: ${adultWords}`)}</li>

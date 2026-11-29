@@ -7,10 +7,10 @@ const BELARUSIAN = new RegExp(`^[${LETTERS}${LETTERS.toUpperCase()}][${LETTERS}\
 
 describe('слоўнікі', () => {
   it('колькасць слоў зафіксаваная', () => {
-    expect(EASY).toHaveLength(340)
-    expect(MEDIUM).toHaveLength(304)
-    expect(HARD).toHaveLength(242)
-    expect(getWords('all')).toHaveLength(886)
+    expect(EASY).toHaveLength(357)
+    expect(MEDIUM).toHaveLength(360)
+    expect(HARD).toHaveLength(256)
+    expect(getWords('all')).toHaveLength(973)
     expect(ADULT).toHaveLength(107)
   })
 

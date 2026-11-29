@@ -72,7 +72,7 @@ describe('публікацыя на GitHub Pages', () => {
   it('аддае robots, sitemap, GEO-апісанне і social preview патрэбнага памеру', () => {
     expect(read('public/robots.txt')).toContain('Sitemap: https://alias.itbeard.com/sitemap.xml')
     expect(read('public/sitemap.xml')).toContain('<loc>https://alias.itbeard.com/</loc>')
-    expect(read('public/llms.txt')).toContain('886 унікальных беларускіх слоў')
+    expect(read('public/llms.txt')).toContain('973 унікальныя беларускія словы')
     expect(read('public/llms.txt')).toContain(`${ADULT.length} слоў беларускай секс-лексікі`)
     expect(read('README.md')).toContain(`${ADULT.length} слоў беларускай секс-лексікі`)
 

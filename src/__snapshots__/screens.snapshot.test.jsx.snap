@@ -1854,7 +1854,7 @@ exports[`снапшоты экранаў > setup (cyr) 1`] = `
     >
       Простыя штодзённыя словы
        · 
-      340 слоў
+      357 слоў
     </p>
   </section>
   <section
@@ -1976,7 +1976,7 @@ exports[`снапшоты экранаў > setup (cyr) 1`] = `
     >
       Пра гульню
       <span>
-        886 слоў · 18+: 107 слоў · кірыліца і лацінка
+        973 словы · 18+: 107 слоў · кірыліца і лацінка
       </span>
     </summary>
     <section
@@ -1992,7 +1992,7 @@ exports[`снапшоты экранаў > setup (cyr) 1`] = `
       <p
         class="game-info__lead"
       >
-        Гэта бясплатная браўзерная гульня, у якой трэба тлумачыць беларускія словы, не называючы іх. У гульні 886 слоў, тры ўзроўні складанасці і рэжымы для 1–5 каманд.
+        Гэта бясплатная браўзерная гульня, у якой трэба тлумачыць беларускія словы, не называючы іх. У гульні 973 словы, тры ўзроўні складанасці і рэжымы для 1–5 каманд.
       </p>
       <p
         class="game-info__lead"
@@ -2004,7 +2004,7 @@ exports[`снапшоты экранаў > setup (cyr) 1`] = `
         class="game-info__facts"
       >
         <li>
-          886 беларускіх слоў
+          973 беларускія словы
         </li>
         <li>
           Ад 1 да 5 каманд
@@ -2402,7 +2402,7 @@ exports[`снапшоты экранаў > setup (lat) 1`] = `
     >
       Prostyja štodzionnyja słovy
        · 
-      340 słoŭ
+      357 słoŭ
     </p>
   </section>
   <section
@@ -2524,7 +2524,7 @@ exports[`снапшоты экранаў > setup (lat) 1`] = `
     >
       Pra hulniu
       <span>
-        886 słoŭ · 18+: 107 słoŭ · kirylica i łacinka
+        973 słovy · 18+: 107 słoŭ · kirylica i łacinka
       </span>
     </summary>
     <section
@@ -2540,7 +2540,7 @@ exports[`снапшоты экранаў > setup (lat) 1`] = `
       <p
         class="game-info__lead"
       >
-        Heta biaspłatnaja braŭziernaja hulnia, u jakoj treba tłumačyć biełaruskija słovy, nie nazyvajučy ich. U hulni 886 słoŭ, try ŭzroŭni składanasci i režymy dla 1–5 kamand.
+        Heta biaspłatnaja braŭziernaja hulnia, u jakoj treba tłumačyć biełaruskija słovy, nie nazyvajučy ich. U hulni 973 słovy, try ŭzroŭni składanasci i režymy dla 1–5 kamand.
       </p>
       <p
         class="game-info__lead"
@@ -2552,7 +2552,7 @@ exports[`снапшоты экранаў > setup (lat) 1`] = `
         class="game-info__facts"
       >
         <li>
-          886 biełaruskich słoŭ
+          973 biełaruskija słovy
         </li>
         <li>
           Ad 1 da 5 kamand
