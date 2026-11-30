@@ -5,6 +5,9 @@ export const APP_TITLE = {
   lat: 'Alias pa-biełarusku — anłajn-hulnia ŭ słovy',
 }
 
+/** Адрас гульні без пратакола — падпісваецца на выяве з вынікам. */
+export const SITE_HOST = 'alias.itbeard.com'
+
 export const MIN_TEAMS = 1
 export const MAX_TEAMS = 5
 

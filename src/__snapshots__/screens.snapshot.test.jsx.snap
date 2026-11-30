@@ -35,12 +35,44 @@ exports[`снапшоты экранаў > finish (cyr) 1`] = `
     <p
       class="finish__score"
     >
-      20 ачкоў
-       
-      за
-       
-      3 раунды
+      20 ачкоў за 3 раунды
     </p>
+    <button
+      class="pillbtn finish__share"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="pillbtn__icon"
+        fill="none"
+        height="18"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="18"
+      >
+        <path
+          d="M8.7 10.6 15.3 6.9M8.7 13.4l6.6 3.7"
+        />
+        <circle
+          cx="18"
+          cy="5.5"
+          r="2.6"
+        />
+        <circle
+          cx="6"
+          cy="12"
+          r="2.6"
+        />
+        <circle
+          cx="18"
+          cy="18.5"
+          r="2.6"
+        />
+      </svg>
+      Падзяліцца вынікам
+    </button>
   </div>
   <section
     class="panel"
@@ -223,12 +255,44 @@ exports[`снапшоты экранаў > finish (lat) 1`] = `
     <p
       class="finish__score"
     >
-      20 ačkoŭ
-       
-      za
-       
-      3 raundy
+      20 ačkoŭ za 3 raundy
     </p>
+    <button
+      class="pillbtn finish__share"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="pillbtn__icon"
+        fill="none"
+        height="18"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="18"
+      >
+        <path
+          d="M8.7 10.6 15.3 6.9M8.7 13.4l6.6 3.7"
+        />
+        <circle
+          cx="18"
+          cy="5.5"
+          r="2.6"
+        />
+        <circle
+          cx="6"
+          cy="12"
+          r="2.6"
+        />
+        <circle
+          cx="18"
+          cy="18.5"
+          r="2.6"
+        />
+      </svg>
+      Padzialicca vynikam
+    </button>
   </div>
   <section
     class="panel"

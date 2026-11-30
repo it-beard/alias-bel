@@ -4,12 +4,21 @@ import FinishScreen from './FinishScreen.jsx'
 import { initialState, makeTeams } from '../game/gameState.js'
 import { fixedTeams } from '../test/fixtures.js'
 import { sounds, vibrate } from '../game/feedback.js'
+import { renderShareCard } from '../share/shareCard.js'
 import { ScriptContext } from '../i18n/script.js'
 
 vi.mock('../game/feedback.js', () => ({
   unlockAudio: vi.fn(),
   vibrate: vi.fn(),
   sounds: { win: vi.fn() },
+}))
+
+// canvas у jsdom не малюе — саму картку правяраюць shareCard.test.js і ShareSheet.test.jsx
+vi.mock('../share/shareCard.js', () => ({
+  SHARE_FILE_NAME: 'alias-vynik.jpg',
+  canShareFiles: vi.fn(() => false),
+  loadPhoto: vi.fn(),
+  renderShareCard: vi.fn(() => new Promise(() => {})),
 }))
 
 function setup(overrides, script = 'cyr') {
@@ -67,6 +76,25 @@ describe('FinishScreen', () => {
     expect(dispatch).toHaveBeenCalledWith({ type: 'startGame' })
   })
 
+  it('«Падзяліцца вынікам» адкрывае шторку з карткай гэтай гульні; гульня пры гэтым не мяняецца', () => {
+    const { dispatch } = setup({ teams: fixedTeams(3, [12, 31, 20]) })
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Падзяліцца вынікам' }))
+    expect(screen.getByRole('dialog', { name: 'Падзяліцца вынікам' })).toBeInTheDocument()
+    expect(renderShareCard).toHaveBeenCalledTimes(1)
+    expect(renderShareCard.mock.calls[0][0]).toMatchObject({ eyebrow: 'Перамога', title: 'Крынж Еўфрасінні', subtitle: '31 ачко за 4 раунды' })
+    fireEvent.click(screen.getByRole('button', { name: 'Закрыць' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(dispatch).not.toHaveBeenCalled()
+    // гук перамогі — адзін раз, шторка яго не паўтарае
+    expect(sounds.win).toHaveBeenCalledTimes(1)
+  })
+
+  it('пакуль шторку не адкрылі, картка не малюецца', () => {
+    setup({})
+    expect(renderShareCard).not.toHaveBeenCalled()
+  })
+
   it('датэрміновае завяршэнне паказвае толькі сапраўды згуляныя раунды', () => {
     setup({ roundNo: 2, teams: fixedTeams(1, [7]).map((team) => ({ ...team, roundsPlayed: 1 })) })
     expect(screen.getByText('7 ачкоў за 1 раунд')).toBeInTheDocument()
@@ -78,5 +106,6 @@ describe('FinishScreen', () => {
     expect(screen.getByText('Pieramoha')).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: 'Vusy Mulavina' })).toBeInTheDocument()
     expect(screen.getByText('30 ačkoŭ za 4 raundy')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Padzialicca vynikam' })).toBeInTheDocument()
   })
 })

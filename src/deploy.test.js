@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ADULT } from './data/words.js'
+import { SITE_HOST } from './game/constants.js'
 
 const root = resolve(import.meta.dirname, '..')
 const read = (path) => readFileSync(resolve(root, path), 'utf8')
@@ -10,6 +11,10 @@ const readBuffer = (path) => readFileSync(resolve(root, path))
 describe('публікацыя на GitHub Pages', () => {
   it('CNAME трапляе ў зборку, інакш публікацыя сатрэ свой дамен', () => {
     expect(read('public/CNAME').trim()).toBe('alias.itbeard.com')
+  })
+
+  it('адрас на выяве з вынікам гульні — той самы дамен, што і ў CNAME', () => {
+    expect(SITE_HOST).toBe(read('public/CNAME').trim())
   })
 
   it('воркфлоў дэплою запускаецца пры пушы ў main і публікуе толькі пасля праверак', () => {

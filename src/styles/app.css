@@ -665,6 +665,18 @@
   transform: scale(0.98);
 }
 
+.btn:disabled {
+  opacity: 0.5;
+}
+
+/* спасылка ў выглядзе кнопкі (спампоўка файла) */
+a.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
 .btn--primary {
   background: var(--accent);
   color: var(--on-accent);
@@ -1481,6 +1493,61 @@
 
 .finish__score {
   color: var(--muted);
+}
+
+.finish__share {
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 18px 0 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.finish__share .pillbtn__icon {
+  color: var(--team-text);
+}
+
+/* ---------- падзяліцца вынікам ---------- */
+.sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* кадр 9:16, як сама выява; вышыня — тое, што застаецца ў шторцы (88dvh) пасля загалоўка і кнопак */
+.share__preview {
+  --preview-height: clamp(190px, 88dvh - 360px, 460px);
+  align-self: center;
+  height: var(--preview-height);
+  width: calc(var(--preview-height) * 9 / 16);
+  border-radius: 18px;
+  background: var(--surface-2);
+  box-shadow: var(--shadow);
+  object-fit: cover;
+}
+
+.share__hint {
+  text-align: center;
+}
+
+.share__hint.is-problem {
+  color: var(--bad);
+}
+
+/* кнопка-label: сапраўдны input выбару файла схаваны ўнутры */
+.share__pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.share__pick:has(input:focus-visible) {
+  outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: 2px;
 }
 
 /* ---------- накладкі ---------- */
