@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import SetupScreen from './SetupScreen.jsx'
 import { initialState, makeTeams } from '../game/gameState.js'
 import { ScriptContext } from '../i18n/script.js'
@@ -9,6 +9,7 @@ import { unlockAudio, vibrate } from '../game/feedback.js'
 import { fixedTeams } from '../test/fixtures.js'
 import { ADULT, getWords } from '../data/words.js'
 import { words } from '../game/plural.js'
+import { XmasContext } from '../xmas/context.js'
 
 vi.mock('../game/feedback.js', () => ({
   unlockAudio: vi.fn(),
@@ -380,5 +381,46 @@ describe('SetupScreen: згода на кукі', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Налады' }))
     expect(screen.getByRole('dialog', { name: 'Налады' })).toBeInTheDocument()
     expect(screen.queryByRole('switch', { name: /Кукі/ })).not.toBeInTheDocument()
+  })
+  describe('калядны рэжым', () => {
+    const festive = (xmas = {}, script = 'cyr') => {
+      const ringTree = vi.fn()
+      render(
+        <ScriptContext.Provider value={script}>
+          <XmasContext.Provider value={{ active: true, greeting: null, ringTree, celebrate: vi.fn(), ...xmas }}>
+            <SetupScreen state={base} dispatch={vi.fn()} onRules={vi.fn()} />
+          </XmasContext.Provider>
+        </ScriptContext.Provider>,
+      )
+      return { ringTree }
+    }
+
+    it('па-за сезонам у шапцы знак гульні і звычайны падзагаловак', () => {
+      setup()
+      expect(document.querySelector('.brand__mark')).not.toBeNull()
+      expect(document.querySelector('.xtree')).toBeNull()
+      expect(document.querySelector('.forest')).toBeNull()
+      expect(screen.getByText('тлумач словы па-беларуску')).toBeInTheDocument()
+    })
+
+    it('у сезон на месцы знака — ялінка, а ўнізе стужка ялінак', () => {
+      const { ringTree } = festive()
+      expect(document.querySelector('.brand__mark')).toBeNull()
+      // ялінка стаіць побач з назвай, а не ў ёй: загаловак застаецца проста «Аліяс»
+      expect(screen.getByRole('heading', { level: 1, name: 'Аліяс' })).toBeInTheDocument()
+      expect(document.querySelector('.forest')).not.toBeNull()
+      expect(screen.getByText('тлумач словы па-беларуску')).toBeInTheDocument()
+      fireEvent.click(screen.getByRole('button', { name: 'Калядная ялінка' }))
+      expect(ringTree).toHaveBeenCalledTimes(1)
+    })
+
+    it('у святочны дзень падзагаловак вітае — у абодвух алфавітах', () => {
+      festive({ greeting: 'З Калядамі!' })
+      expect(screen.getByText('З Калядамі!')).toBeInTheDocument()
+      expect(screen.queryByText('тлумач словы па-беларуску')).not.toBeInTheDocument()
+      cleanup()
+      festive({ greeting: 'З Калядамі!' }, 'lat')
+      expect(screen.getByText('Z Kaladami!')).toBeInTheDocument()
+    })
   })
 })

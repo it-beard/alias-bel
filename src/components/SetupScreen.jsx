@@ -11,6 +11,8 @@ import ConfirmSheet from './ConfirmSheet.jsx'
 import AdultGate from './AdultGate.jsx'
 import CookieNotice from './CookieNotice.jsx'
 import { Mark, Motif } from './Ornament.jsx'
+import { useXmas } from '../xmas/context.js'
+import { Forest, TreeButton } from '../xmas/XmasTree.jsx'
 
 const teamCounts = Array.from({ length: MAX_TEAMS - MIN_TEAMS + 1 }, (_, i) => i + MIN_TEAMS)
 const adultWords = words(getWords(ADULT_LEVEL).length)
@@ -25,6 +27,7 @@ const CONFIRMS = {
 export default function SetupScreen({ state, dispatch, onRules, consent }) {
   const t = useT()
   const script = useScript()
+  const xmas = useXmas()
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [rolls, setRolls] = useState(0)
   const [pending, setPending] = useState(null)
@@ -71,8 +74,9 @@ export default function SetupScreen({ state, dispatch, onRules, consent }) {
     <div className="screen screen--scroll">
       <header className="brand">
         <div className="brand__row">
+          {xmas.active && <TreeButton />}
           <h1 className="brand__title">
-            <Mark className="brand__mark" />
+            {!xmas.active && <Mark className="brand__mark" />}
             {script === 'lat' ? APP_NAME.lat : APP_NAME.cyr}
           </h1>
           <button type="button" className="iconbtn" onClick={() => setSettingsOpen(true)} aria-label={t('Налады')}>
@@ -84,7 +88,7 @@ export default function SetupScreen({ state, dispatch, onRules, consent }) {
             </svg>
           </button>
         </div>
-        <p className="brand__subtitle">{t('тлумач словы па-беларуску')}</p>
+        <p className="brand__subtitle">{t(xmas.greeting ?? 'тлумач словы па-беларуску')}</p>
       </header>
 
       {consent?.required && consent.choice === null && <CookieNotice onDecide={consent.decide} />}
@@ -225,6 +229,8 @@ export default function SetupScreen({ state, dispatch, onRules, consent }) {
           </details>
         </section>
       </details>
+
+      {xmas.active && <Forest />}
 
       <footer className="site-links" aria-label={t('Карысныя спасылкі')}>
         <a href="https://itbeard.com/support/" target="_blank" rel="noreferrer">

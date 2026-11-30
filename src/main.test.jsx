@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, screen } from '@testing-library/react'
 import { STORAGE_KEY } from './game/constants.js'
 
@@ -8,6 +8,9 @@ describe('main', () => {
   })
 
   it('манціруе гульню ў #root з index.html', async () => {
+    // звычайны дзень: у калядны сезон экран выглядае інакш (гл. src/xmas/season.js)
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 8, 15))
     document.body.innerHTML = '<div id="root"></div>'
     await act(() => import('./main.jsx'))
     const root = document.getElementById('root')

@@ -490,3 +490,83 @@ describe('App: кукі і Google Analytics', () => {
     expect(gaScript()).not.toBeInTheDocument()
   })
 })
+
+describe('App: калядны рэжым', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+    vi.setSystemTime(NOW)
+    document.head.innerHTML = '<meta name="theme-color" content="">'
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+    window.history.replaceState(null, '', '/')
+  })
+
+  const festive = () => ({
+    season: document.documentElement.getAttribute('data-season'),
+    garland: document.querySelector('.garland') !== null,
+    snow: document.querySelector('.snow') !== null,
+    tree: screen.queryByRole('button', { name: 'Калядная ялінка' }) !== null,
+  })
+  const ON = { season: 'xmas', garland: true, snow: true, tree: true }
+  const OFF = { season: null, garland: false, snow: false, tree: false }
+
+  it('у верасні гульня выглядае як звычайна', () => {
+    render(<App />)
+    expect(festive()).toEqual(OFF)
+  })
+
+  it.each([
+    ['1 снежня', new Date(2026, 11, 1, 0, 0, 1)],
+    ['15 студзеня', new Date(2027, 0, 15, 23, 59)],
+  ])('уключаецца сам: %s', (_, date) => {
+    vi.setSystemTime(date)
+    render(<App />)
+    expect(festive()).toEqual(ON)
+  })
+
+  it.each([
+    ['30 лістапада', new Date(2026, 10, 30, 23, 59)],
+    ['16 студзеня', new Date(2027, 0, 16, 0, 0, 1)],
+  ])('па-за сезонам выключаны: %s', (_, date) => {
+    vi.setSystemTime(date)
+    render(<App />)
+    expect(festive()).toEqual(OFF)
+  })
+
+  it('?xmas=1 уключае яго ў любы дзень, ?xmas=0 — выключае ў сезон', () => {
+    window.history.replaceState(null, '', '/?xmas=1')
+    const summer = render(<App />)
+    expect(festive()).toEqual(ON)
+    summer.unmount()
+    expect(document.documentElement).not.toHaveAttribute('data-season')
+
+    vi.setSystemTime(new Date(2026, 11, 25))
+    window.history.replaceState(null, '', '/?xmas=0')
+    render(<App />)
+    expect(festive()).toEqual(OFF)
+  })
+
+  it('гірлянда вісіць над кожным экранам, а ялінка трасецца і кліча казу', () => {
+    window.history.replaceState(null, '', '/?xmas=25.12')
+    render(<App />)
+    expect(screen.getByText('З Калядамі!')).toBeInTheDocument()
+    const app = document.querySelector('main.app')
+    expect(app.firstElementChild).toHaveClass('garland')
+
+    const tree = screen.getByRole('button', { name: 'Калядная ялінка' })
+    fireEvent.click(tree)
+    fireEvent.click(tree)
+    expect(document.querySelector('.goat')).toBeNull()
+    fireEvent.click(tree)
+    expect(document.querySelector('.goat')).toHaveTextContent('Го-го-го, каза!')
+    expect(document.querySelectorAll('.snow__flake--storm').length).toBeGreaterThan(0)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Пачаць гульню' }))
+    expect(app).toHaveAttribute('data-screen', 'ready')
+    expect(app.firstElementChild).toHaveClass('garland')
+    startRound()
+    expect(app).toHaveAttribute('data-screen', 'play')
+    expect(app.firstElementChild).toHaveClass('garland')
+  })
+})

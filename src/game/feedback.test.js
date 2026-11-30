@@ -84,6 +84,17 @@ describe('feedback (гук і вібрацыя)', () => {
     for (const osc of fake.oscillators) expect(osc.stop).toHaveBeenCalled()
   })
 
+  it('калядны перазвон — матыў «Шчадрыка» двойчы: сі-бемоль, ля, сі-бемоль, соль', () => {
+    mod.sounds.carol()
+    expect(fake.oscillators).toHaveLength(8)
+    const notes = fake.oscillators.map((osc) => Math.round(osc.frequency.setValueAtTime.mock.calls[0][0]))
+    expect(notes).toEqual([932, 880, 932, 784, 932, 880, 932, 784])
+    // ноты ідуць адна за адной, а не гучаць усе разам
+    const starts = fake.oscillators.map((osc) => osc.start.mock.calls[0][0])
+    expect([...starts].sort((a, b) => a - b)).toEqual(starts)
+    expect(new Set(starts).size).toBe(8)
+  })
+
   it('без Web Audio нічога не падае', async () => {
     vi.resetModules()
     vi.stubGlobal('AudioContext', undefined)

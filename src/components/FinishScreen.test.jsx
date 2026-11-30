@@ -6,6 +6,7 @@ import { fixedTeams } from '../test/fixtures.js'
 import { sounds, vibrate } from '../game/feedback.js'
 import { renderShareCard } from '../share/shareCard.js'
 import { ScriptContext } from '../i18n/script.js'
+import { XmasContext } from '../xmas/context.js'
 
 vi.mock('../game/feedback.js', () => ({
   unlockAudio: vi.fn(),
@@ -107,5 +108,23 @@ describe('FinishScreen', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Vusy Mulavina' })).toBeInTheDocument()
     expect(screen.getByText('30 ačkoŭ za 4 raundy')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Padzialicca vynikam' })).toBeInTheDocument()
+  })
+  it('па-за калядным сезонам ялінак няма', () => {
+    setup({ teams: fixedTeams(2, [30, 10]) })
+    expect(document.querySelector('.forest')).toBeNull()
+  })
+
+  it('у калядны сезон перамогу сустракаюць ялінкі і снежны салют', () => {
+    const celebrate = vi.fn()
+    render(
+      <XmasContext.Provider value={{ active: true, greeting: null, ringTree: vi.fn(), celebrate }}>
+        <FinishScreen state={{ ...initialState, screen: 'finish', roundNo: 4, teams: fixedTeams(2, [30, 10]) }} dispatch={vi.fn()} />
+      </XmasContext.Provider>,
+    )
+    expect(document.querySelector('.forest')).not.toBeNull()
+    expect(celebrate).toHaveBeenCalledTimes(1)
+    // шторка «Падзяліцца» перамалёўвае экран, але салют не паўтараецца
+    fireEvent.click(screen.getByRole('button', { name: 'Падзяліцца вынікам' }))
+    expect(celebrate).toHaveBeenCalledTimes(1)
   })
 })

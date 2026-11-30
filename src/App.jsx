@@ -10,12 +10,13 @@ import PlayScreen from './components/PlayScreen.jsx'
 import RoundResultScreen from './components/RoundResultScreen.jsx'
 import FinishScreen from './components/FinishScreen.jsx'
 import RulesSheet from './components/RulesSheet.jsx'
+import XmasScene from './xmas/XmasScene.jsx'
 
 export default function App() {
   const [state, dispatch] = useReducer(reducer, initialState, (base) => ({ ...base, ...loadSaved() }))
   const [rulesOpen, setRulesOpen] = useState(false)
   const consent = useCookieConsent()
-  const { theme, script } = state.settings
+  const { theme, script, sound, vibration } = state.settings
 
   useEffect(() => {
     saveState(state)
@@ -46,8 +47,10 @@ export default function App() {
   return (
     <ScriptContext.Provider value={script}>
       <main className="app" data-screen={state.screen}>
-        {screens[state.screen] ?? screens.setup}
-        {rulesOpen && <RulesSheet onClose={() => setRulesOpen(false)} />}
+        <XmasScene sound={sound} vibration={vibration}>
+          {screens[state.screen] ?? screens.setup}
+          {rulesOpen && <RulesSheet onClose={() => setRulesOpen(false)} />}
+        </XmasScene>
       </main>
     </ScriptContext.Provider>
   )

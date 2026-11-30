@@ -5,17 +5,25 @@ import { Motif } from './Ornament.jsx'
 import { sounds, vibrate } from '../game/feedback.js'
 import { finishSummary } from '../game/finish.js'
 import { useT } from '../i18n/script.js'
+import { useXmas } from '../xmas/context.js'
+import { Forest } from '../xmas/XmasTree.jsx'
 
 export default function FinishScreen({ state, dispatch }) {
   const t = useT()
   const [shareOpen, setShareOpen] = useState(false)
   const { sorted, best, draw, eyebrow, title, score } = finishSummary(state)
   const { sound, vibration } = state.settings
+  const { active: festive, celebrate } = useXmas()
 
   useEffect(() => {
     if (sound) sounds.win()
     if (vibration) vibrate([100, 60, 100, 60, 250])
   }, [sound, vibration])
+
+  // у калядны рэжым перамогу сустракае снежны салют
+  useEffect(() => {
+    celebrate()
+  }, [celebrate])
 
   return (
     <div className="screen screen--scroll" style={{ '--team': best.color }}>
@@ -39,6 +47,8 @@ export default function FinishScreen({ state, dispatch }) {
         <h2 className="panel__title">{t('Выніковая табліца')}</h2>
         <ScoreBoard teams={sorted} activeIndex={-1} target={state.settings.targetScore} />
       </section>
+
+      {festive && <Forest />}
 
       <div className="actions actions--sticky">
         <button type="button" className="btn btn--ghost" onClick={() => dispatch({ type: 'toSetup' })}>

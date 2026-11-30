@@ -1,0 +1,348 @@
+/* ---------- калядны рэжым: гірлянда, ялінкі, снег (гл. src/xmas/) ---------- */
+:root {
+  --xmas-needles: #2f8a4b;
+  --xmas-trunk: #8a5a2b;
+  --xmas-star: #f2b01e;
+  --xmas-wire: #3f6b4c;
+  --xmas-snow: #9db4cc;
+  --lamp-red: #e5364a;
+  --lamp-gold: #f2b01e;
+  --lamp-green: #2fa860;
+  --lamp-blue: #3b82d9;
+  --light-red: #ff5a6b;
+  --light-gold: #ffd84a;
+  --light-ice: #d6ecff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --xmas-needles: #3a9c5a;
+    --xmas-wire: #5b8f6a;
+    --xmas-snow: #ffffff;
+  }
+}
+
+:root[data-theme='dark'] {
+  --xmas-needles: #3a9c5a;
+  --xmas-wire: #5b8f6a;
+  --xmas-snow: #ffffff;
+}
+
+/* ---------- гірлянда ---------- */
+.garland {
+  display: none;
+  flex: none;
+  padding-top: var(--safe-t);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* усюды, апроч тэлефона ў ландшафце: там кожны піксель вышыні патрэбны картцы */
+@media (orientation: portrait), (min-height: 521px) {
+  .garland {
+    display: block;
+  }
+
+  /* бяспечны водступ зверху ўжо заняла гірлянда */
+  :root[data-season='xmas'] .screen {
+    padding-top: 6px;
+  }
+}
+
+.garland__wire {
+  fill: var(--xmas-wire);
+}
+
+.garland__lamp--a {
+  fill: var(--lamp-red);
+}
+
+.garland__lamp--b {
+  fill: var(--lamp-gold);
+}
+
+.garland__lamp--c {
+  fill: var(--lamp-green);
+}
+
+.garland__lamp--d {
+  fill: var(--lamp-blue);
+}
+
+/* рэжым 0 — па чарзе: пары лямпачак мяняюцца месцамі */
+.garland[data-mode='0'] .garland__lamps {
+  animation: garland-blink 1.6s step-end infinite;
+}
+
+.garland[data-mode='0'] .garland__lamps--b,
+.garland[data-mode='0'] .garland__lamps--d {
+  animation-delay: -0.8s;
+}
+
+/* рэжым 1 — хваля: агеньчык бяжыць уздоўж дроту */
+.garland[data-mode='1'] .garland__lamps {
+  animation: garland-chase 1.2s step-end infinite;
+}
+
+.garland[data-mode='1'] .garland__lamps--b {
+  animation-delay: -0.9s;
+}
+
+.garland[data-mode='1'] .garland__lamps--c {
+  animation-delay: -0.6s;
+}
+
+.garland[data-mode='1'] .garland__lamps--d {
+  animation-delay: -0.3s;
+}
+
+/* рэжым 2 — плаўна; рэжым 3 — гараць усе, без анімацыі */
+.garland[data-mode='2'] .garland__lamps {
+  animation: garland-fade 2.4s ease-in-out infinite;
+}
+
+.garland[data-mode='2'] .garland__lamps--b,
+.garland[data-mode='2'] .garland__lamps--d {
+  animation-delay: -1.2s;
+}
+
+@keyframes garland-blink {
+  50%,
+  100% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes garland-chase {
+  25%,
+  100% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes garland-fade {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ---------- ялінка ---------- */
+.xtree {
+  flex: none;
+  transform-origin: 50% 100%;
+}
+
+.xtree__needles {
+  fill: var(--xmas-needles);
+}
+
+.xtree__trunk {
+  fill: var(--xmas-trunk);
+}
+
+.xtree__star {
+  fill: var(--xmas-star);
+}
+
+.xtree__light {
+  animation: xtree-twinkle 2.1s step-end infinite;
+}
+
+.xtree__light--a {
+  fill: var(--light-red);
+}
+
+.xtree__light--b {
+  fill: var(--light-gold);
+  animation-delay: -0.7s;
+}
+
+.xtree__light--c {
+  fill: var(--light-ice);
+  animation-delay: -1.4s;
+}
+
+@keyframes xtree-twinkle {
+  66%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+.xtree.is-ringing {
+  animation: xtree-ring 0.7s ease-out;
+}
+
+@keyframes xtree-ring {
+  15% {
+    transform: rotate(-11deg);
+  }
+  35% {
+    transform: rotate(9deg);
+  }
+  55% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+}
+
+/* ялінка ў шапцы стаіць на месцы знака гульні */
+.xtree-btn {
+  flex: none;
+  /* зона націску большая за малюнак, а назва гульні не ад'язджае */
+  margin: -7px -9px -7px -7px;
+  padding: 7px;
+  border-radius: 12px;
+}
+
+.xtree-btn + .brand__title {
+  margin-right: auto;
+}
+
+.forest {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 0 2px;
+}
+
+.forest__flake {
+  align-self: center;
+  color: var(--xmas-snow);
+}
+
+/* ---------- снег ---------- */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+/* пад час раунда слова мусіць чытацца без перашкод */
+.app[data-screen='play'] .snow {
+  display: none;
+}
+
+.snow__flake {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  background: var(--xmas-snow);
+  opacity: var(--alpha);
+  animation: snow-fall var(--fall) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+.snow__flake--storm {
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0, 0, 0) rotate(45deg);
+  }
+  to {
+    transform: translate3d(var(--drift), calc(100vh + 24px), 0) rotate(225deg);
+  }
+}
+
+/* ---------- калядная каза ---------- */
+.goat {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--safe-b) + 92px);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  /* месца для падскоку; па баках каза хаваецца за краем экрана */
+  padding: 6px 0;
+  overflow-x: clip;
+  pointer-events: none;
+}
+
+/* без анімацыі (prefers-reduced-motion) каза проста стаіць пасярэдзіне */
+.goat__run {
+  animation: goat-run 6.5s linear both;
+}
+
+.goat__sprite {
+  animation: goat-hop 0.32s steps(2, jump-none) infinite alternate;
+}
+
+.goat__wool {
+  fill: var(--text);
+}
+
+.goat__ribbon {
+  fill: var(--accent);
+}
+
+.goat__say {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100% - 32px);
+  padding: 8px 16px;
+  border-radius: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
+  animation: goat-say 6.5s ease both;
+}
+
+.goat__say b {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+}
+
+@keyframes goat-run {
+  from {
+    transform: translateX(calc(-50vw - 100%));
+  }
+  to {
+    transform: translateX(calc(50vw + 100%));
+  }
+}
+
+@keyframes goat-hop {
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes goat-say {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  10%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}

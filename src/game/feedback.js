@@ -36,6 +36,14 @@ function tone({ freq, duration = 0.12, type = 'sine', gain = 0.08, delay = 0 }) 
   osc.stop(start + duration + 0.02)
 }
 
+/** Ноты перазвону: частата, пачатак і працягласць у секундах. */
+const CAROL = [
+  [932.33, 0, 0.45],
+  [880, 0.3, 0.3],
+  [932.33, 0.45, 0.3],
+  [783.99, 0.6, 0.6],
+]
+
 export const sounds = {
   correct: () => tone({ freq: 880, duration: 0.12, type: 'triangle' }),
   skip: () => tone({ freq: 220, duration: 0.16, type: 'sawtooth', gain: 0.05 }),
@@ -52,6 +60,14 @@ export const sounds = {
     ;[523, 659, 784, 1046].forEach((f, i) =>
       tone({ freq: f, duration: 0.22, type: 'triangle', gain: 0.07, delay: i * 0.12 }),
     )
+  },
+  /** Калядны перазвон: матыў «Шчадрыка» (сі-бемоль — ля — сі-бемоль — соль) двойчы. */
+  carol: () => {
+    for (const repeat of [0, 0.9]) {
+      CAROL.forEach(([freq, delay, duration]) =>
+        tone({ freq, duration, type: 'triangle', gain: 0.06, delay: repeat + delay }),
+      )
+    }
   },
 }
 
