@@ -6,8 +6,11 @@ import Segmented from './Segmented.jsx'
 import Toggle from './Toggle.jsx'
 import Dialog from './Dialog.jsx'
 
-/** Шторка з наладамі, якія мяняюць рэдка: алфавіт, тэма, правілы падліку, падказкі, гук. */
-export default function SettingsSheet({ settings, onChange, onClose }) {
+/**
+ * Шторка з наладамі, якія мяняюць рэдка: алфавіт, тэма, правілы падліку, падказкі, гук.
+ * Там, дзе на кукі статыстыкі пытаецца згода, тут жа яе можна даць або забраць.
+ */
+export default function SettingsSheet({ settings, onChange, onClose, consent }) {
   const t = useT()
   const dragRef = useSheetDrag(onClose)
   const set = (key) => (value) => onChange(key, value)
@@ -77,6 +80,14 @@ export default function SettingsSheet({ settings, onChange, onClose }) {
             value={settings.vibration}
             onChange={setVibration}
           />
+          {consent?.required && (
+            <Toggle
+              label={t('Кукі для статыстыкі')}
+              hint={t('Google Analytics лічыць наведванні гульні')}
+              value={consent.choice === 'granted'}
+              onChange={(allowed) => consent.decide(allowed ? 'granted' : 'denied')}
+            />
+          )}
         </div>
 
         <button type="button" className="btn btn--primary" onClick={onClose}>

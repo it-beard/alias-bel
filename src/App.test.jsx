@@ -8,6 +8,8 @@ import { THEME_BG } from './theme.js'
 import { fixedTeams } from './test/fixtures.js'
 import { toLatin } from './i18n/latin.js'
 import { advance } from './test/timers.js'
+import { inTimeZone } from './test/timezone.js'
+import { CONSENT_KEY, GA_ID } from './analytics.js'
 
 const NOW = new Date('2026-09-15T12:00:00Z').getTime()
 
@@ -412,5 +414,79 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Скончыць гульню' }))
     fireEvent.click(screen.getByRole('button', { name: 'Скончыць' }))
     expect(screen.getByText('Нічыя')).toBeInTheDocument()
+  })
+})
+
+describe('App: кукі і Google Analytics', () => {
+  const gaScript = () => document.head.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${GA_ID}"]`)
+  const notice = () => screen.queryByRole('region', { name: 'Кукі для статыстыкі' })
+
+  beforeEach(() => {
+    document.head.innerHTML = '<meta name="theme-color" content="">'
+    delete window.dataLayer
+    delete window.gtag
+  })
+
+  it('па-за ЕС статыстыка падключаецца адразу і без пытанняў', () => {
+    render(<App />)
+    expect(notice()).not.toBeInTheDocument()
+    expect(gaScript()).toBeInTheDocument()
+    expect(localStorage.getItem(CONSENT_KEY)).toBeNull()
+  })
+
+  it('у ЕС тэг Google не грузіцца, пакуль наведнік не дазволіць', () => {
+    inTimeZone('Europe/Warsaw')
+    render(<App />)
+    expect(notice()).toBeInTheDocument()
+    expect(gaScript()).not.toBeInTheDocument()
+    expect(window.dataLayer).toBeUndefined()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Дазволіць' }))
+    expect(notice()).not.toBeInTheDocument()
+    expect(gaScript()).toBeInTheDocument()
+    expect(localStorage.getItem(CONSENT_KEY)).toBe('granted')
+    expect([...window.dataLayer[0]]).toEqual(['consent', 'default', expect.objectContaining({ analytics_storage: 'granted', ad_storage: 'denied' })])
+  })
+
+  it('адмова запамінаецца: тэга няма і пасля перазагрузкі, а просьба больш не паказваецца', () => {
+    inTimeZone('Europe/Warsaw')
+    const first = render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Адмовіцца' }))
+    expect(notice()).not.toBeInTheDocument()
+    expect(gaScript()).not.toBeInTheDocument()
+    expect(localStorage.getItem(CONSENT_KEY)).toBe('denied')
+
+    first.unmount()
+    render(<App />)
+    expect(notice()).not.toBeInTheDocument()
+    expect(gaScript()).not.toBeInTheDocument()
+  })
+
+  it('выбар мяняецца ў наладах: згоду можна даць пазней і забраць назад', () => {
+    inTimeZone('Europe/Vilnius')
+    localStorage.setItem(CONSENT_KEY, 'denied')
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Налады' }))
+    const toggle = screen.getByRole('switch', { name: /Кукі для статыстыкі/ })
+    expect(toggle).toHaveAttribute('aria-checked', 'false')
+
+    fireEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-checked', 'true')
+    expect(gaScript()).toBeInTheDocument()
+    expect(window[`ga-disable-${GA_ID}`]).toBe(false)
+
+    fireEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-checked', 'false')
+    expect(localStorage.getItem(CONSENT_KEY)).toBe('denied')
+    expect(window[`ga-disable-${GA_ID}`]).toBe(true)
+  })
+
+  it('просьба не засланяе гульню: пасля старту раунда яе на экране няма', () => {
+    inTimeZone('Europe/Warsaw')
+    render(<App />)
+    expect(notice()).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Пачаць гульню' }))
+    expect(notice()).not.toBeInTheDocument()
+    expect(gaScript()).not.toBeInTheDocument()
   })
 })

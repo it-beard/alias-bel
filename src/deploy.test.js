@@ -69,6 +69,13 @@ describe('публікацыя на GitHub Pages', () => {
     expect(graph.find((item) => item['@type'] === 'FAQPage').mainEntity).toHaveLength(3)
   })
 
+  it('index.html не грузіць Google Analytics сам — толькі праз src/analytics.js, дзе правяраецца згода на кукі', () => {
+    const html = read('index.html')
+    expect(html).not.toContain('<script async src="https://www.googletagmanager.com')
+    expect(html).not.toMatch(/gtag\(|dataLayer/)
+    expect(read('src/analytics.js')).toContain('https://www.googletagmanager.com/gtag/js')
+  })
+
   it('аддае robots, sitemap, GEO-апісанне і social preview патрэбнага памеру', () => {
     expect(read('public/robots.txt')).toContain('Sitemap: https://alias.itbeard.com/sitemap.xml')
     expect(read('public/sitemap.xml')).toContain('<loc>https://alias.itbeard.com/</loc>')

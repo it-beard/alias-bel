@@ -9,6 +9,7 @@ import Segmented from './Segmented.jsx'
 import SettingsSheet from './SettingsSheet.jsx'
 import ConfirmSheet from './ConfirmSheet.jsx'
 import AdultGate from './AdultGate.jsx'
+import CookieNotice from './CookieNotice.jsx'
 import { Mark, Motif } from './Ornament.jsx'
 
 const teamCounts = Array.from({ length: MAX_TEAMS - MIN_TEAMS + 1 }, (_, i) => i + MIN_TEAMS)
@@ -21,7 +22,7 @@ const CONFIRMS = {
   finish: { title: 'Завяршыць гульню?', text: 'Пераможца вызначыцца па бягучым рахунку.', confirmLabel: 'Завяршыць', danger: true },
 }
 
-export default function SetupScreen({ state, dispatch, onRules }) {
+export default function SetupScreen({ state, dispatch, onRules, consent }) {
   const t = useT()
   const script = useScript()
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -85,6 +86,8 @@ export default function SetupScreen({ state, dispatch, onRules }) {
         </div>
         <p className="brand__subtitle">{t('тлумач словы па-беларуску')}</p>
       </header>
+
+      {consent?.required && consent.choice === null && <CookieNotice onDecide={consent.decide} />}
 
       {canContinue && (
         <section className="panel resume" style={{ '--team': teams[state.turnIndex]?.color }}>
@@ -246,7 +249,7 @@ export default function SetupScreen({ state, dispatch, onRules }) {
         </button>
       </div>
 
-      {settingsOpen && <SettingsSheet settings={settings} onChange={set} onClose={() => setSettingsOpen(false)} />}
+      {settingsOpen && <SettingsSheet settings={settings} onChange={set} onClose={() => setSettingsOpen(false)} consent={consent} />}
       {ageGate && <AdultGate onConfirm={confirmAge} onClose={() => setAgeGate(false)} />}
       {pending && (
         <ConfirmSheet

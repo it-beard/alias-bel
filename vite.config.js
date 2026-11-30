@@ -7,6 +7,8 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: 'jsdom',
+    // Просьба пра кукі залежыць ад часавага пояса прылады: тэсты заўсёды «жывуць» па-за ЕС.
+    env: { TZ: 'Europe/Minsk' },
     setupFiles: ['./src/test/setup.js'],
     css: false,
     coverage: {

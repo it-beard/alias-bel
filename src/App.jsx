@@ -2,6 +2,7 @@ import { useEffect, useReducer, useState } from 'react'
 import { initialState, reducer } from './game/gameState.js'
 import { loadSaved, saveState } from './game/storage.js'
 import { ScriptContext } from './i18n/script.js'
+import { useCookieConsent } from './hooks/useCookieConsent.js'
 import { applyScript, applyTheme } from './theme.js'
 import SetupScreen from './components/SetupScreen.jsx'
 import ReadyScreen from './components/ReadyScreen.jsx'
@@ -13,6 +14,7 @@ import RulesSheet from './components/RulesSheet.jsx'
 export default function App() {
   const [state, dispatch] = useReducer(reducer, initialState, (base) => ({ ...base, ...loadSaved() }))
   const [rulesOpen, setRulesOpen] = useState(false)
+  const consent = useCookieConsent()
   const { theme, script } = state.settings
 
   useEffect(() => {
@@ -34,7 +36,7 @@ export default function App() {
 
   const openRules = () => setRulesOpen(true)
   const screens = {
-    setup: <SetupScreen state={state} dispatch={dispatch} onRules={openRules} />,
+    setup: <SetupScreen state={state} dispatch={dispatch} onRules={openRules} consent={consent} />,
     ready: <ReadyScreen state={state} dispatch={dispatch} onRules={openRules} />,
     play: <PlayScreen state={state} dispatch={dispatch} />,
     result: <RoundResultScreen state={state} dispatch={dispatch} />,

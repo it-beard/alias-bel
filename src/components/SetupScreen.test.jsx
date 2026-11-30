@@ -339,3 +339,46 @@ describe('SetupScreen', () => {
   })
 
 })
+
+describe('SetupScreen: згода на кукі', () => {
+  function setupWithConsent(consent) {
+    const decide = vi.fn()
+    render(<SetupScreen state={base} dispatch={vi.fn()} onRules={vi.fn()} consent={consent && { ...consent, decide }} />)
+    return decide
+  }
+
+  it('без адказу ў рэгіёне са згодай паказвае просьбу і перадае выбар', () => {
+    const decide = setupWithConsent({ required: true, choice: null })
+    const notice = screen.getByRole('region', { name: 'Кукі для статыстыкі' })
+    fireEvent.click(within(notice).getByRole('button', { name: 'Дазволіць' }))
+    expect(decide).toHaveBeenCalledWith('granted')
+    fireEvent.click(within(notice).getByRole('button', { name: 'Адмовіцца' }))
+    expect(decide).toHaveBeenLastCalledWith('denied')
+  })
+
+  it.each([
+    ['адказ ужо дадзены', { required: true, choice: 'denied' }],
+    ['згода дадзеная', { required: true, choice: 'granted' }],
+    ['згода не патрэбная', { required: false, choice: null }],
+    ['пра згоду нічога не вядома', undefined],
+  ])('просьбы няма, калі %s', (_, consent) => {
+    setupWithConsent(consent)
+    expect(screen.queryByRole('region', { name: 'Кукі для статыстыкі' })).not.toBeInTheDocument()
+  })
+
+  it('у наладах выбар можна змяніць — толькі там, дзе згода патрэбная', () => {
+    const decide = setupWithConsent({ required: true, choice: 'denied' })
+    fireEvent.click(screen.getByRole('button', { name: 'Налады' }))
+    const toggle = screen.getByRole('switch', { name: /Кукі для статыстыкі/ })
+    expect(toggle).toHaveAttribute('aria-checked', 'false')
+    fireEvent.click(toggle)
+    expect(decide).toHaveBeenCalledWith('granted')
+  })
+
+  it('па-за такімі рэгіёнамі ў наладах пра кукі нічога няма', () => {
+    setupWithConsent({ required: false, choice: null })
+    fireEvent.click(screen.getByRole('button', { name: 'Налады' }))
+    expect(screen.getByRole('dialog', { name: 'Налады' })).toBeInTheDocument()
+    expect(screen.queryByRole('switch', { name: /Кукі/ })).not.toBeInTheDocument()
+  })
+})

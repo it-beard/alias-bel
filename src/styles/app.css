@@ -244,6 +244,25 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- згода на кукі ---------- */
+.cookie {
+  gap: 10px;
+}
+
+.cookie__text {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.cookie__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cookie__actions .btn {
+  flex: 1;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

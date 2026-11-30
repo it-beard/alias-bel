@@ -126,3 +126,36 @@ describe('SettingsSheet', () => {
     expect(screen.getByRole('switch', { name: /Padkazki da słoŭ/ })).toBeInTheDocument()
   })
 })
+
+describe('SettingsSheet: кукі для статыстыкі', () => {
+  function setupWithConsent(consent) {
+    const decide = vi.fn()
+    render(<SettingsSheet settings={DEFAULT_SETTINGS} onChange={vi.fn()} onClose={vi.fn()} consent={consent && { ...consent, decide }} />)
+    return decide
+  }
+
+  it('без згоды пераключальнік выключаны; уключэнне дае згоду', () => {
+    const decide = setupWithConsent({ required: true, choice: null })
+    const toggle = screen.getByRole('switch', { name: /Кукі для статыстыкі/ })
+    expect(toggle).toHaveAttribute('aria-checked', 'false')
+    expect(toggle).toHaveTextContent('Google Analytics лічыць наведванні гульні')
+    fireEvent.click(toggle)
+    expect(decide).toHaveBeenCalledWith('granted')
+  })
+
+  it('дадзеную згоду можна забраць', () => {
+    const decide = setupWithConsent({ required: true, choice: 'granted' })
+    const toggle = screen.getByRole('switch', { name: /Кукі для статыстыкі/ })
+    expect(toggle).toHaveAttribute('aria-checked', 'true')
+    fireEvent.click(toggle)
+    expect(decide).toHaveBeenCalledWith('denied')
+  })
+
+  it.each([
+    ['згода не патрэбная', { required: false, choice: null }],
+    ['пра згоду нічога не вядома', undefined],
+  ])('пераключальніка няма, калі %s', (_, consent) => {
+    setupWithConsent(consent)
+    expect(screen.queryByRole('switch', { name: /Кукі/ })).not.toBeInTheDocument()
+  })
+})
