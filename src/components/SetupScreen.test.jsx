@@ -50,7 +50,7 @@ describe('SetupScreen', () => {
     expect(screen.getByRole('link', { name: 'Падзякаваць' })).toHaveAttribute('href', 'https://itbeard.com/support/')
     expect(screen.getByRole('link', { name: 'Гульня на GitHub' })).toHaveAttribute('href', 'https://github.com/it-beard/alias-bel')
     expect(screen.getByRole('heading', { name: 'Што такое «Аліяс па-беларуску»?' })).toBeInTheDocument()
-    expect(screen.getByText(/бясплатная браўзерная гульня/)).toHaveTextContent('973 словы')
+    expect(screen.getByText(/бясплатная браўзерная гульня/)).toHaveTextContent('1645 слоў')
     expect(screen.getByText('Як гуляць у «Аліяс»?')).toBeInTheDocument()
     expect(screen.getByText('Ці трэба спампоўваць або рэгістравацца?')).toBeInTheDocument()
   })
@@ -60,7 +60,7 @@ describe('SetupScreen', () => {
     const count = words(ADULT.length)
     expect(getWords('adult')).toHaveLength(ADULT.length)
     const stat = screen.getByText('Пра гульню').querySelector('span')
-    expect(stat).toHaveTextContent(`973 словы · 18+: ${count} · кірыліца і лацінка`)
+    expect(stat).toHaveTextContent(`1645 слоў · 18+: ${count} · кірыліца і лацінка`)
     expect(screen.getByText(/Ёсць і асобны рэжым 18\+/)).toHaveTextContent(
       `Ёсць і асобны рэжым 18+ — ${count} беларускай секс-лексікі. Дарослыя словы не змешваюцца з астатнімі: у рэжыме «Усе» іх няма.`,
     )
@@ -153,12 +153,12 @@ describe('SetupScreen', () => {
 
   it('падказвае, што за словы ў выбраным узроўні', () => {
     setup()
-    expect(screen.getByText('Простыя штодзённыя словы · 357 слоў')).toBeInTheDocument()
+    expect(screen.getByText('Простыя штодзённыя словы · 431 слова')).toBeInTheDocument()
   })
 
   it('для рэжыму «усе разам» паказвае агульную колькасць', () => {
     setup({ ...base, settings: { ...initialState.settings, level: 'all' } })
-    expect(screen.getByText('Мяшанка ўсіх узроўняў · 973 словы')).toBeInTheDocument()
+    expect(screen.getByText('Мяшанка ўсіх узроўняў · 1645 слоў')).toBeInTheDocument()
     expect(screen.getByRole('radio', { name: 'Усе' })).toHaveAttribute('aria-checked', 'true')
   })
 
@@ -332,7 +332,7 @@ describe('SetupScreen', () => {
     expect(screen.getByRole('radio', { name: 'Lohki' })).toHaveAttribute('aria-checked', 'true')
     expect(teamNames('Kamandy')).toEqual(['Vusy Mulavina', 'Krynž Jeŭfrasinni'])
     expect(screen.getByRole('button', { name: 'Vypadkovyja nazvy' })).toBeInTheDocument()
-    expect(screen.getByText('Prostyja štodzionnyja słovy · 357 słoŭ')).toBeInTheDocument()
+    expect(screen.getByText('Prostyja štodzionnyja słovy · 431 słova')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Padziakavać' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Hulnia na GitHub' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Što takoje «Alijas pa-biełarusku»?' })).toBeInTheDocument()

@@ -11,7 +11,7 @@ const BELARUSIAN = /^[абвгґдеёжзійклмнопрстуўфхцчшы
 
 describe('падказкі да слоў', () => {
   it('колькасць падказак зафіксаваная', () => {
-    expect(HINTED).toHaveLength(296)
+    expect(HINTED).toHaveLength(807)
   })
 
   it('ёсць толькі да слоў са слоўнікаў гульні', () => {
@@ -51,7 +51,7 @@ describe('падказкі да слоў', () => {
 
   it('тлумачэнне — толькі там, дзе перакладу няма: па-беларуску, сцісла і без самога слова', () => {
     const notes = HINTED.filter((word) => getHint(word).note)
-    expect(notes).toEqual(['талака', 'Дзяды', 'варыўня', 'застрэшак', 'раўгеня', 'прымак', 'мачэта'])
+    expect(notes).toEqual(['талака', 'Дзяды', 'літвін', 'варыўня', 'застрэшак', 'раўгеня', 'прымак', 'крамбамбуля', 'мачэта'])
     for (const word of notes) {
       const { note } = getHint(word)
       expect(note, word).toMatch(BELARUSIAN)
