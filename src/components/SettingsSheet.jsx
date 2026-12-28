@@ -69,7 +69,7 @@ export default function SettingsSheet({ settings, onChange, onClose, consent }) 
           )}
           <Toggle
             label={t('Падказкі да слоў')}
-            hint={t('Кнопка «?» паказвае пераклад рэдкага слова')}
+            hint={t('Кнопка «?» паказвае пераклад або тлумачэнне')}
             value={settings.hints}
             onChange={set('hints')}
           />

@@ -58,7 +58,7 @@ describe('SettingsSheet', () => {
     const { onChange } = setup({ ...DEFAULT_SETTINGS, hints: false })
     const toggle = screen.getByRole('switch', { name: /Падказкі да слоў/ })
     expect(toggle).toHaveAttribute('aria-checked', 'false')
-    expect(toggle).toHaveTextContent('Кнопка «?» паказвае пераклад рэдкага слова')
+    expect(toggle).toHaveTextContent('Кнопка «?» паказвае пераклад або тлумачэнне')
     fireEvent.click(toggle)
     expect(onChange).toHaveBeenCalledWith('hints', true)
   })

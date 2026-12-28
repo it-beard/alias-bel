@@ -29,7 +29,7 @@ describe('RulesSheet', () => {
   it('побач са свайпамі сказана пра кнопку падказкі', () => {
     const { container } = render(<RulesSheet onClose={() => {}} />)
     const rule = [...container.querySelectorAll('.rules li')].find((li) => li.textContent.includes('свайп налева'))
-    expect(rule).toHaveTextContent('Каля рэдкіх слоў ёсць кнопка ? — яна паказвае пераклад.')
+    expect(rule).toHaveTextContent('Каля некаторых слоў ёсць кнопка «?» з перакладам або тлумачэннем.')
   })
 
   it('у рэжыме лацінкі правілы транслітаруюцца', () => {

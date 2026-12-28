@@ -11,7 +11,7 @@ describe('слоўнікі', () => {
     expect(MEDIUM).toHaveLength(1336)
     expect(HARD).toHaveLength(438)
     expect(getWords('all')).toHaveLength(2243)
-    expect(ADULT).toHaveLength(107)
+    expect(ADULT).toHaveLength(147)
   })
 
   it.each(LEVEL_ORDER)('узровень %s без паўтораў, пустых радкоў і лішніх прабелаў', (id) => {
