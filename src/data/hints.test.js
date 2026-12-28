@@ -11,7 +11,7 @@ const BELARUSIAN = /^[абвгґдеёжзійклмнопрстуўфхцчшы
 
 describe('падказкі да слоў', () => {
   it('колькасць падказак зафіксаваная', () => {
-    expect(HINTED).toHaveLength(807)
+    expect(HINTED).toHaveLength(1260)
   })
 
   it('ёсць толькі да слоў са слоўнікаў гульні', () => {
@@ -64,6 +64,8 @@ describe('падказкі да слоў', () => {
 
   it('getHint вяртае пераклад, тлумачэнне або null', () => {
     expect(getHint('рыдлёўка')).toEqual({ ru: 'лопата', en: 'spade' })
+    expect(getHint('сцізорык')).toEqual({ ru: 'перочинный нож', en: 'penknife' })
+    expect(getHint('Багач')).toEqual({ ru: 'осенний праздник урожая', en: 'autumn harvest festival' })
     expect(getHint('шмаравідла')).toEqual({ ru: 'смазка, лубрикант', en: 'lubricant' })
     expect(getHint('Дзяды')).toEqual({ note: 'звязана з памінальным абрадам' })
     expect(getHint('хлеб')).toBeNull()
@@ -71,6 +73,11 @@ describe('падказкі да слоў', () => {
     expect(getHint('')).toBeNull()
     expect(getHint(null)).toBeNull()
     expect(getHint(undefined)).toBeNull()
+  })
+
+  it('адрознівае сход людзей ад сходаў у доме', () => {
+    expect(getHint('сход').en).toContain('meeting')
+    expect(getHint('сходы')).toEqual({ ru: 'лестница, ступеньки', en: 'stairs, steps' })
   })
 
   it('не блытае словы з уласцівасцямі аб’екта', () => {

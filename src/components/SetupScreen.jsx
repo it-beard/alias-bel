@@ -3,7 +3,7 @@ import { ADULT_LEVEL, LEVELS, LEVEL_ORDER, getWords } from '../data/words.js'
 import { APP_NAME, MAX_TEAMS, MIN_TEAMS, ROUND_TIMES, TARGET_SCORES } from '../game/constants.js'
 import { unlockAudio, vibrate } from '../game/feedback.js'
 import { inProgress } from '../game/gameState.js'
-import { words } from '../game/plural.js'
+import { plural, words } from '../game/plural.js'
 import { useScript, useT } from '../i18n/script.js'
 import Segmented from './Segmented.jsx'
 import SettingsSheet from './SettingsSheet.jsx'
@@ -15,6 +15,8 @@ import { useXmas } from '../xmas/context.js'
 import { Forest, TreeButton } from '../xmas/XmasTree.jsx'
 
 const teamCounts = Array.from({ length: MAX_TEAMS - MIN_TEAMS + 1 }, (_, i) => i + MIN_TEAMS)
+const familyCount = getWords('all').length
+const familyWords = words(familyCount)
 const adultWords = words(getWords(ADULT_LEVEL).length)
 
 /** Пацвярджэнні для дзеянняў, якія абрываюць незавершаную гульню. */
@@ -203,17 +205,17 @@ export default function SetupScreen({ state, dispatch, onRules, consent }) {
       </section>
 
       <details className="game-info">
-        <summary className="game-info__toggle">{t('Пра гульню')}<span>{t(`1645 слоў · 18+: ${adultWords} · кірыліца і лацінка`)}</span></summary>
+        <summary className="game-info__toggle">{t('Пра гульню')}<span>{t(`${familyWords} · 18+: ${adultWords} · кірыліца і лацінка`)}</span></summary>
         <section className="game-info__body" aria-labelledby="game-info-title">
           <h2 className="panel__title" id="game-info-title">{t('Што такое «Аліяс па-беларуску»?')}</h2>
           <p className="game-info__lead">
-            {t('Гэта бясплатная браўзерная гульня, у якой трэба тлумачыць беларускія словы, не называючы іх. У гульні 1645 слоў, тры ўзроўні складанасці і рэжымы для 1–5 каманд.')}
+            {t(`Гэта бясплатная браўзерная гульня, у якой трэба тлумачыць беларускія словы, не называючы іх. У гульні ${familyWords}, тры ўзроўні складанасці і рэжымы для 1–5 каманд.`)}
           </p>
           <p className="game-info__lead">
             {t(`Ёсць і асобны рэжым 18+ — ${adultWords} беларускай секс-лексікі. Дарослыя словы не змешваюцца з астатнімі: у рэжыме «Усе» іх няма.`)}
           </p>
           <ul className="game-info__facts" aria-label={t('Магчымасці гульні')}>
-            <li>{t('1645 беларускіх слоў')}</li>
+            <li>{t(`${familyCount} ${plural(familyCount, 'беларускае слова', 'беларускія словы', 'беларускіх слоў')}`)}</li>
             <li>{t('Ад 1 да 5 каманд')}</li>
             <li>{t('Тры ўзроўні складанасці')}</li>
             <li>{t(`Рэжым 18+: ${adultWords}`)}</li>
